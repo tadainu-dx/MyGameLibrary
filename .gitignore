@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+x64/
+[Bb]in/
+[Oo]bj/
+*.user
+*.aps
+*.ipch
+*.VC.db
+*.VC.opendb
+
+# Node
+node_modules/
+
+# Local-only files
+CLAUDE.local.md
+assets_local/
+docs/local/
+docs/portfolio/
+tools/portfolio/
+
+# Claude Code personal settings
+.claude/settings.local.json
