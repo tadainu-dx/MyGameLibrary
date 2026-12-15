@@ -95,7 +95,7 @@
 
 ## git 運用
 
-- リポジトリ: https://github.com/tadainu-dx/MyGameLibrary（MIT License）。今は非公開で、準備が整ったら公開する。公開への切り替えはユーザーの許可を得て行う
+- リポジトリ: https://github.com/tadainu-dx/MyGameLibrary（公開、MIT License）
 - 作者情報: このリポジトリのローカル設定で `user.email` を GitHub の noreply アドレス（`299145625+tadainu-dx@users.noreply.github.com`）にしている。個人のメールアドレスを履歴に出さない
 - ブランチ: 段階ごとに `phase/NN`（例: `phase/00`）を `main` から作る。作業はすべて現在の段階のブランチに積む（段階の作業以外の変更も同じ）。`main` には直接コミットしない
 - 段階の終了条件を満たしたら Pull Request を作り、`main` に取り込む（マージコミットで取り込み、手順ごとのコミットを残す）。取り込んだら次の段階のブランチを作る
@@ -103,7 +103,7 @@
 - コミットメッセージ: 英語の Conventional Commits（例: `feat(math): add Vector3 dot and cross`、`docs: record Phase 0 decisions`）
 - Claude が許可なしに行ってよい操作: 段階のブランチの作成と切り替え、そのブランチへの commit と push
 - 毎回ユーザーの許可が要る操作: Pull Request の作成、`main` への取り込み、`main` への直接 push、force push、履歴の書き換え（rebase / amend / reset）、ブランチやタグの削除、リポジトリ設定の変更
-- GitHub 側の設定: Wiki は無効（公開リポジトリの Wiki は誰でも編集できるため。記録は `docs/` に置く）。`main` は公開する時にブランチ保護を設定し、直接 push・force push・削除を禁止する（所有者にも適用）。設定するまでも、同じルールを守る
+- GitHub 側の設定: Wiki は無効（公開リポジトリの Wiki は誰でも編集できるため。記録は `docs/` に置く）。`main` はブランチ保護で、直接 push・force push・削除を禁止し、Pull Request 経由の取り込みだけにしている（所有者にも適用）
 - 公開しないもの: `.gitignore` に挙げた手元専用のファイル（`CLAUDE.local.md`、`docs/local/`、`assets_local/` など）とその内容、自分で作っていないソースと素材、個人情報（氏名、メールアドレス、ユーザー名を含むローカルのパス）。コミットメッセージ、Issue、Pull Request にも書かない。コミット前に `CLAUDE.local.md` の確認を行う
 
 ## セッション運用・PROGRESS.md 記録
