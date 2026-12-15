@@ -23,6 +23,7 @@
 ### 2. D3D12 中核の残り（Opus）
 
 - [ ] 中核の設計を決める（descriptor heap の管理、アップロードの方法、フレームごとの定数バッファ、root signature と PSO の管理）
+- [ ] 決めた root signature と PSO の管理が、後から自作シェーダを差し込める形か確かめる（`docs/ideas.md` の 2。実装はブラッシュアップ段階）
 - [ ] descriptor heap の管理を作る
 - [ ] リソースのアップロード（GPU への転送）を作る
 - [ ] フレームごとの定数バッファを作る
