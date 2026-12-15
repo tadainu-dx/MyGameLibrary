@@ -15,6 +15,11 @@
 - 描画: Direct3D 12
 - プラットフォーム: Windows / x64
 - ライブラリの形: 静的ライブラリ（.lib）。DLL は export 管理の手間が増えるため採用しない
+- 構成: ECS を基盤にした 2 層構造
+  - 下層: 描画、サウンド、入力、ファイル入出力などの普通の API。ECS を知らない。単独でも使える
+  - 上層: 下層の API を呼ぶコンポーネントと System
+  - ECS コア: Entity、コンポーネントの格納、System の実行。下層にも上層にも依存しない
+  - 依存の向きは「上層 → ECS コア」「上層 → 下層」だけ。ECS コアと下層は互いを include しない
 
 ## 技術選定
 
@@ -24,6 +29,7 @@
   - stb_vorbis（Ogg 読込）
   - Dear ImGui（DX12 バックエンド）
   - DXC（HLSL コンパイラ）
+- ECS コア: 別プロジェクトで制作中の自作の ECS コア（sparse set 方式）を、ソースをコピーして取り込み、このライブラリの一部としてビルドする。取り込みは Phase 2 で行い、取り込んだ後はこのリポジトリを正本にする
 - BMP / DDS / WAV の読み書きは自作する（形式が単純で、外部ライブラリを増やすほどではないため）
 - 3D データ形式: ライブラリが読む形式と、手元にある素材の取り込み方は Phase 5 で決める
 - 動画: Media Foundation でデコードし、テクスチャとして描く
@@ -51,7 +57,7 @@
 
 - Phase 0 土台作り（Opus）: `docs/phases/Phase00.md`
 - Phase 1 ゲームループ（Opus）: `docs/phases/Phase01.md`
-- Phase 2 数学・ユーティリティ（Sonnet）: `docs/phases/Phase02.md`
+- Phase 2 数学・ユーティリティ・ECS コア（Sonnet、ECS の設計は Opus）: `docs/phases/Phase02.md`
 - Phase 3 2D 描画 + 入力: `docs/phases/Phase03.md`
 - Phase 4 サウンド（Sonnet）: `docs/phases/Phase04.md`
 - Phase 5 3D の基本（Opus）: `docs/phases/Phase05.md`
@@ -75,6 +81,7 @@
   - D3D12 中核: device、command queue / list、fence による同期、resource barrier、descriptor heap、root signature、PSO
   - 中核に依存する描画機能（レンダーターゲット、シャドウマップ、スキンメッシュ、インスタンシング / インダイレクト描画）と HLSL シェーダ
   - Game ループ、ウィンドウ、フレームタイミング
+  - ECS コアと Game ループの接続、コンポーネントと System の設計
 - Sonnet: 仕様が決まった部品を実装するセッション
   - 数学、衝突判定、視錐台カリング、画像読込、ファイル入出力、文字列変換、入力（キーボード / マウス / XInput）、サウンド（XAudio2）、メッシュ等のファイル読込、assert テスト
 
